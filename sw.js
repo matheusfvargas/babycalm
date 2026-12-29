@@ -1,6 +1,6 @@
 // Calminho: guarda o app no aparelho para funcionar sem internet.
 // Ao mudar o index.html, troque a versão abaixo (v1 -> v2) para o celular baixar a atualização.
-const CACHE = 'calminho-v1';
+const CACHE = 'calminho-v2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
