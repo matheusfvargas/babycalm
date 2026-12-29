@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Calminho</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f6d2b8">
@@ -17,7 +17,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f6d2b8,#1e2b3c);--ink:light-dark(#23405a,#f6d2b8);--soft:light-dark(#fbe4d3,#273a51);--line:light-dark(#e2b69a,#3a5170);--acc:#ffd96a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html,body{height:100%;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;display:flex;flex-direction:column}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -30,6 +30,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 16px;border-bottom:2px solid var(--line)}
 h1{margin:0;font-size:32px;line-height:1.05;font-weight:700;margin-inline-end:auto}
 nav{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:700px){h1{font-size:26px}nav{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}nav::-webkit-scrollbar{display:none}.tab{flex:none}.hint{font-size:12px}}
 .tab{position:relative;overflow:hidden;min-height:44px;padding:4px 14px;border-radius:22px;background:var(--soft);font-size:15px;font-weight:700}
 .tab[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .tab::after{content:"";position:absolute;inset:0;background:var(--acc);opacity:.55;transform:scaleX(0);transform-origin:left}
@@ -41,7 +42,8 @@ nav{display:flex;gap:6px;flex-wrap:wrap}
   <h1>Calminho</h1>
   <nav aria-label="Modos">
     <button class="tab" data-mode="words" aria-pressed="true"><span data-t="words">Palavras</span></button>
-    <button class="tab" data-mode="music" aria-pressed="false"><span data-t="music">Música</span></button>
+    <button class="tab" data-mode="bells" aria-pressed="false"><span data-t="bells">Sininhos</span></button>
+    <button class="tab" data-mode="songs" aria-pressed="false"><span data-t="songs">Canções</span></button>
     <button class="tab" data-mode="dots" aria-pressed="false"><span data-t="dots">Pontinhos</span></button>
     <button class="tab" data-mode="peek" aria-pressed="false"><span data-t="peek">Cadê? Achou!</span></button>
     <button class="tab" data-mode="day" aria-pressed="false"><span data-t="day">Dia e noite</span></button>
@@ -52,8 +54,8 @@ nav{display:flex;gap:6px;flex-wrap:wrap}
 </header>
 
 <style>
-main{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:16px;min-height:0}
-.mode{display:none;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+main{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:16px;min-height:0;overflow-y:auto;overscroll-behavior:none}
+.mode{display:none;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:safe center;gap:14px}
 .mode.on{display:flex}
 .tip{margin:0;font-size:15px;opacity:.8;text-align:center;max-width:36em}
 /* words */
@@ -64,10 +66,15 @@ main{flex:1;position:relative;display:flex;align-items:center;justify-content:ce
 .row{display:flex;gap:18px;align-items:center}
 .next{width:72px;height:72px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:34px;line-height:1;display:grid;place-items:center}
 /* music */
-#bells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:min(4vmin,26px);width:min(92vw,560px)}
-.bell{aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:inset 0 -10px 0 rgba(0,0,0,.08);transition:transform .5s ease,box-shadow .6s ease}
-.bell.ring{transform:scale(1.06);box-shadow:inset 0 -10px 0 rgba(0,0,0,.08),0 0 0 10px var(--acc)}
-.songs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.bell{background:var(--c);box-shadow:inset 0 -10px 0 rgba(0,0,0,.08);transition:transform 1s ease,box-shadow 1.2s ease;touch-action:none}
+.bell.ring{transform:scale(.97);box-shadow:inset 0 -10px 0 rgba(0,0,0,.08),0 0 0 10px var(--acc)}
+#bells{flex:1;min-height:0;width:100%;max-width:1000px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:min(3vmin,20px)}
+#bells .bell{width:100%;height:100%;border-radius:32px}
+@media (orientation:portrait){#bells{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}}
+#songBells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:min(2.5vmin,16px);width:min(92vw,520px)}
+#songBells .bell{aspect-ratio:1;border-radius:50%}
+.songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;width:min(94vw,720px)}
+.songs .pill{min-height:68px;font-size:clamp(16px,4.4vw,20px);line-height:1.2;border-radius:24px}
 .pill{min-height:48px;padding:6px 20px;border-radius:24px;background:var(--soft);font-weight:700;border:2px solid var(--line)}
 .pill[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 /* dots */
@@ -82,9 +89,10 @@ main{flex:1;position:relative;display:flex;align-items:center;justify-content:ce
 @keyframes breathe{50%{transform:scale(1.25)}}
 #shapeName{font-size:clamp(30px,7vmin,54px);font-weight:700;margin:0;min-height:1.2em;line-height:1.1}
 /* peekaboo */
-#peek{position:relative;width:min(66vmin,440px);aspect-ratio:1}
+#m-peek{cursor:pointer;touch-action:none}
+#peek{position:relative;width:min(84vw,calc(100dvh - 270px),580px);aspect-ratio:1}
 #animal{position:absolute;inset:16%;border-radius:50%;background:var(--soft);box-shadow:0 0 0 10px var(--line);display:grid;place-items:center;font-size:min(30vmin,200px);line-height:1}
-#cloud{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 0 rgba(0,0,0,.08));transition:transform 1.4s ease,opacity 1.4s ease}
+#cloud{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 0 rgba(0,0,0,.08));transition:transform 1.2s ease,opacity 1.2s ease}
 #cloud.away{transform:translate(75%,-30%) scale(.8);opacity:0}
 /* day and night */
 #sky{width:min(94vw,680px);aspect-ratio:16/10;border-radius:28px;cursor:pointer;display:block}
@@ -130,8 +138,13 @@ main{flex:1;position:relative;display:flex;align-items:center;justify-content:ce
     <p class="tip" data-t="tipWords">Toque na figura para ouvir a palavra. Diga junto e espere a criança tentar repetir; não tem pressa.</p>
   </section>
 
-  <section class="mode" id="m-music">
+  <section class="mode" id="m-bells">
     <div id="bells"></div>
+    <p class="tip" data-t="tipBells">Toque nos sininhos. Cada um toca uma nota suave e longa, e todas combinam entre si.</p>
+  </section>
+
+  <section class="mode" id="m-songs">
+    <div id="songBells" aria-hidden="true"></div>
     <div class="songs">
       <button class="pill" data-song="twinkle" aria-pressed="false" data-t="twinkle">Brilha, brilha</button>
       <button class="pill" data-song="lullaby" aria-pressed="false" data-t="lullaby">Canção de ninar</button>
@@ -140,7 +153,7 @@ main{flex:1;position:relative;display:flex;align-items:center;justify-content:ce
       <button class="pill" data-song="ode" aria-pressed="false" data-t="ode">Hino à Alegria</button>
       <button class="pill" data-song="rain" aria-pressed="false" data-t="rain">Gotinhas de chuva</button>
     </div>
-    <p class="tip" data-t="tipMusic">Cada sino toca uma nota suave. As notas combinam entre si, então qualquer sequência soa bem.</p>
+    <p class="tip" data-t="tipSongs">Escolha uma canção. Ela toca devagar e os sininhos acendem a cada nota. Toque de novo para parar.</p>
   </section>
 
   <section class="mode" id="m-dots">
@@ -156,7 +169,7 @@ main{flex:1;position:relative;display:flex;align-items:center;justify-content:ce
       <svg id="cloud" viewBox="0 0 100 100" aria-hidden="true"><g fill="#fbf7f2"><circle cx="30" cy="58" r="26"/><circle cx="52" cy="42" r="32"/><circle cx="74" cy="58" r="26"/><circle cx="50" cy="68" r="30"/><circle cx="50" cy="55" r="34"/></g></svg>
     </button>
     <p id="peekWord" aria-live="polite"></p>
-    <p class="tip" data-t="tipPeek">Pergunte “Cadê?” e toque na nuvem para ver quem está escondido. Toque de novo para esconder o próximo.</p>
+    <p class="tip" data-t="tipPeek">Pergunte “Cadê?”. Um toque em qualquer lugar da tela tira a nuvem; outro toque esconde o próximo bichinho.</p>
   </section>
 
   <section class="mode" id="m-day">
@@ -205,10 +218,11 @@ main{flex:1;position:relative;display:flex;align-items:center;justify-content:ce
 <script>
 {
 const T={
- pt:{words:'Palavras',music:'Música',dots:'Pontinhos',hold:'Para adultos: segure um botão por um segundo para trocar de modo, assim o bebê não troca sem querer.',tipWords:'Toque na figura para ouvir a palavra. Diga junto e espere a criança tentar repetir; não tem pressa.',tipMusic:'Cada sino toca uma nota suave. As notas combinam entre si, então qualquer sequência soa bem.',tipDots:'Toque no ponto que respira, um de cada vez. A linha se desenha sozinha e a forma aparece no final.',twinkle:'Brilha, brilha',lullaby:'Canção de ninar',jacques:'Frère Jacques',mary:'Maria tinha um carneirinho',ode:'Hino à Alegria',rain:'Gotinhas de chuva',restT:'Hora de descansar',restP:'Já brincamos bastante na tela. Que tal um livro, um abraço ou brincar no chão?',more:'Segure para mais um pouquinho',peek:'Cadê? Achou!',day:'Dia e noite',tipPeek:'Pergunte “Cadê?” e toque na nuvem para ver quem está escondido. Toque de novo para esconder o próximo.',tipDay:'Toque no céu: o sol se põe devagar, a lua sobe e a janela da casinha acende. Toque de novo para amanhecer.',found:'Achou!',morning:'Bom dia!',night:'Boa noite!',photos:'Fotos',tipPhotos:'Toque na foto para ouvir o nome. As fotos ficam salvas só neste navegador, neste aparelho.',edit:'Segure para editar cartões',empty:'Ainda não há cartões. Um adulto pode segurar “Editar cartões” abaixo para adicionar fotos da família, dos brinquedos ou do bichinho de casa.',edTitle:'Seus cartões',add:'Adicionar fotos',done:'Pronto',name:'Nome (o que será dito)',voice:'Voz…',listen:'▶ Ouvir',noVoice:'Tirar voz',remove:'Remover',confirm:'Toque de novo para remover',edNote:'Dica: grave você mesmo falando o nome no gravador do celular e escolha o arquivo em “Voz”. Sua voz é a melhor para o bebê. Fotos e vozes ficam salvas só neste navegador: não vão para nenhum servidor e não aparecem para outras pessoas, mesmo se você compartilhar o link.',noCards:'Nenhum cartão ainda. Toque em “Adicionar fotos”.',added:n=>n+' foto(s) adicionada(s). Agora dê um nome a cada uma.',badImg:'Não consegui abrir uma das imagens. Tente JPG ou PNG.',noStore:'Este navegador não permitiu salvar: os cartões vão sumir ao fechar a página.'},
- en:{words:'Words',music:'Music',dots:'Dots',hold:'For grown-ups: hold a button for one second to switch modes, so the baby can’t switch by accident.',tipWords:'Tap the picture to hear the word. Say it together and give the child time to try repeating it.',tipMusic:'Each bell plays one soft note. The notes all fit together, so any order sounds nice.',tipDots:'Tap the breathing dot, one at a time. The line draws itself and the shape appears at the end.',twinkle:'Twinkle, twinkle',lullaby:'Lullaby',jacques:'Frère Jacques',mary:'Mary had a little lamb',ode:'Ode to Joy',rain:'Little raindrops',restT:'Time to rest',restP:'That’s enough screen play for now. How about a book, a cuddle or playing on the floor?',more:'Hold for a little more',peek:'Peekaboo',day:'Day & night',tipPeek:'Ask “Where is it?” and tap the cloud to see who’s hiding. Tap again to hide the next one.',tipDay:'Tap the sky: the sun slowly sets, the moon rises and the little house’s window lights up. Tap again for morning.',found:'Peekaboo!',morning:'Good morning!',night:'Good night!',photos:'Photos',tipPhotos:'Tap the photo to hear its name. Photos are saved only in this browser, on this device.',edit:'Hold to edit cards',empty:'No cards yet. A grown-up can hold “Edit cards” below to add photos of family, toys or the family pet.',edTitle:'Your cards',add:'Add photos',done:'Done',name:'Name (what will be said)',voice:'Voice…',listen:'▶ Listen',noVoice:'Remove voice',remove:'Remove',confirm:'Tap again to remove',edNote:'Tip: record yourself saying the name with your phone’s voice recorder and pick the file under “Voice”. Your voice works best for a baby. Photos and voices are saved only in this browser: they’re not sent to any server and other people can’t see them, even if you share the link.',noCards:'No cards yet. Tap “Add photos”.',added:n=>n+' photo(s) added. Now give each one a name.',badImg:'Couldn’t open one of the images. Try JPG or PNG.',noStore:'This browser didn’t allow saving: the cards will disappear when you close the page.'}
+ pt:{words:'Palavras',bells:'Sininhos',songs:'Canções',dots:'Pontinhos',hold:'Para adultos: segure um botão por um segundo para trocar de modo, assim o bebê não troca sem querer.',tipWords:'Toque na figura para ouvir a palavra. Diga junto e espere a criança tentar repetir; não tem pressa.',tipBells:'Toque nos sininhos. Cada um toca uma nota suave e longa, e todas combinam entre si.',tipSongs:'Escolha uma canção. Ela toca devagar e os sininhos acendem a cada nota. Toque de novo para parar.',tipDots:'Toque no ponto que respira, um de cada vez. A linha se desenha sozinha e a forma aparece no final.',twinkle:'Brilha, brilha',lullaby:'Canção de ninar',jacques:'Frère Jacques',mary:'Maria tinha um carneirinho',ode:'Hino à Alegria',rain:'Gotinhas de chuva',restT:'Hora de descansar',restP:'Já brincamos bastante na tela. Que tal um livro, um abraço ou brincar no chão?',more:'Segure para mais um pouquinho',peek:'Cadê? Achou!',day:'Dia e noite',tipPeek:'Pergunte “Cadê?”. Um toque em qualquer lugar da tela tira a nuvem; outro toque esconde o próximo bichinho.',tipDay:'Toque no céu: o sol se põe devagar, a lua sobe e a janela da casinha acende. Toque de novo para amanhecer.',found:'Achou!',morning:'Bom dia!',night:'Boa noite!',photos:'Fotos',tipPhotos:'Toque na foto para ouvir o nome. As fotos ficam salvas só neste navegador, neste aparelho.',edit:'Segure para editar cartões',empty:'Ainda não há cartões. Um adulto pode segurar “Editar cartões” abaixo para adicionar fotos da família, dos brinquedos ou do bichinho de casa.',edTitle:'Seus cartões',add:'Adicionar fotos',done:'Pronto',name:'Nome (o que será dito)',voice:'Voz…',listen:'▶ Ouvir',noVoice:'Tirar voz',remove:'Remover',confirm:'Toque de novo para remover',edNote:'Dica: grave você mesmo falando o nome no gravador do celular e escolha o arquivo em “Voz”. Sua voz é a melhor para o bebê. Fotos e vozes ficam salvas só neste navegador: não vão para nenhum servidor e não aparecem para outras pessoas, mesmo se você compartilhar o link.',noCards:'Nenhum cartão ainda. Toque em “Adicionar fotos”.',added:n=>n+' foto(s) adicionada(s). Agora dê um nome a cada uma.',badImg:'Não consegui abrir uma das imagens. Tente JPG ou PNG.',noStore:'Este navegador não permitiu salvar: os cartões vão sumir ao fechar a página.'},
+ en:{words:'Words',bells:'Bells',songs:'Songs',dots:'Dots',hold:'For grown-ups: hold a button for one second to switch modes, so the baby can’t switch by accident.',tipWords:'Tap the picture to hear the word. Say it together and give the child time to try repeating it.',tipBells:'Tap the bells. Each one plays a long, soft note, and they all fit together.',tipSongs:'Pick a song. It plays slowly and the bells light up with each note. Tap again to stop.',tipDots:'Tap the breathing dot, one at a time. The line draws itself and the shape appears at the end.',twinkle:'Twinkle, twinkle',lullaby:'Lullaby',jacques:'Frère Jacques',mary:'Mary had a little lamb',ode:'Ode to Joy',rain:'Little raindrops',restT:'Time to rest',restP:'That’s enough screen play for now. How about a book, a cuddle or playing on the floor?',more:'Hold for a little more',peek:'Peekaboo',day:'Day & night',tipPeek:'Ask “Where is it?”. One tap anywhere on the screen lifts the cloud; another tap hides the next animal.',tipDay:'Tap the sky: the sun slowly sets, the moon rises and the little house’s window lights up. Tap again for morning.',found:'Peekaboo!',morning:'Good morning!',night:'Good night!',photos:'Photos',tipPhotos:'Tap the photo to hear its name. Photos are saved only in this browser, on this device.',edit:'Hold to edit cards',empty:'No cards yet. A grown-up can hold “Edit cards” below to add photos of family, toys or the family pet.',edTitle:'Your cards',add:'Add photos',done:'Done',name:'Name (what will be said)',voice:'Voice…',listen:'▶ Listen',noVoice:'Remove voice',remove:'Remove',confirm:'Tap again to remove',edNote:'Tip: record yourself saying the name with your phone’s voice recorder and pick the file under “Voice”. Your voice works best for a baby. Photos and voices are saved only in this browser: they’re not sent to any server and other people can’t see them, even if you share the link.',noCards:'No cards yet. Tap “Add photos”.',added:n=>n+' photo(s) added. Now give each one a name.',badImg:'Couldn’t open one of the images. Try JPG or PNG.',noStore:'This browser didn’t allow saving: the cards will disappear when you close the page.'}
 };
-const ITEMS=[['🐱','gato','cat'],['🐶','cachorro','dog'],['🦆','pato','duck'],['🐮','vaca','cow'],['🐟','peixe','fish'],['🍎','maçã','apple'],['🍌','banana','banana'],['🎈','balão','balloon'],['☀️','sol','sun'],['🌙','lua','moon'],['🚗','carro','car'],['🌼','flor','flower']];
+const ITEMS=[['🐱','gato','cat',1],['🐶','cachorro','dog',1],['🐘','elefante','elephant',1],['🐊','jacaré','alligator',1],['🦆','pato','duck',1],['🦁','leão','lion',1],['🐮','vaca','cow',1],['🦒','girafa','giraffe',1],['🐒','macaco','monkey',1],['🐟','peixe','fish',1],['🦓','zebra','zebra',1],['🐴','cavalo','horse',1],['🐯','tigre','tiger',1],['🐻','urso','bear',1],['🐷','porco','pig',1],['🦛','hipopótamo','hippo',1],['🐢','tartaruga','turtle',1],['🐰','coelho','rabbit',1],['🦉','coruja','owl',1],['🐸','sapo','frog',1],['🐧','pinguim','penguin',1],['🐔','galinha','chicken',1],['🐳','baleia','whale',1],['🦜','papagaio','parrot',1],
+ ['🍎','maçã','apple'],['🍌','banana','banana'],['🎈','balão','balloon'],['☀️','sol','sun'],['🌙','lua','moon'],['🚗','carro','car'],['🌼','flor','flower']];
 const NOTES={C:261.63,D:293.66,E:329.63,F:349.23,G:392,A:440};
 const BELLS=[['C','#f4a99a'],['D','#f7c58a'],['E','#e9df8c'],['F','#a8d5b5'],['G','#9cc7e0'],['A','#c3b4e3']];
 const SONGS={
@@ -222,7 +236,11 @@ const SONGS={
 const SHAPES=[
  {pt:'triângulo',en:'triangle',c:'#f7c58a',p:[[50,18],[84,78],[16,78]]},
  {pt:'quadrado',en:'square',c:'#9cc7e0',p:[[24,24],[76,24],[76,76],[24,76]]},
- {pt:'casa',en:'house',c:'#f4a99a',p:[[24,86],[24,48],[50,18],[76,48],[76,86]]}
+ {pt:'casa',en:'house',c:'#f4a99a',p:[[24,86],[24,48],[50,18],[76,48],[76,86]]},
+ {pt:'losango',en:'diamond',c:'#c3b4e3',p:[[50,14],[84,50],[50,86],[16,50]]},
+ {pt:'estrela',en:'star',c:'#ffd96a',p:[[50,14],[72,82],[15,40],[85,40],[28,82]]},
+ {pt:'coração',en:'heart',c:'#ec9a9a',p:[[50,84],[16,46],[30,22],[50,34],[70,22],[84,46]]},
+ {pt:'peixe',en:'fish',c:'#a8d5b5',p:[[14,50],[42,28],[66,44],[86,26],[86,74],[66,56],[42,72]]}
 ];
 const SESSION=5*60*1000;
 const S={lang:'pt',mode:'words',w:0,shape:0,k:0,start:0,busy:false,song:null};
@@ -298,8 +316,15 @@ $('#nextWord').addEventListener('click',()=>{
 
 /* music */
 $('#bells').innerHTML=BELLS.map(([n,c])=>`<button class="bell" data-n="${n}" style="--c:${c}" aria-label="${n}"></button>`).join('');
-function ring(n,dur=1.8){tone(NOTES[n],0,dur);const b=document.querySelector(`.bell[data-n="${n}"]`);if(b){b.classList.add('ring');setTimeout(()=>b.classList.remove('ring'),650)}}
-$('#bells').addEventListener('pointerdown',e=>{const b=e.target.closest('.bell');if(!b||S.song||!touch())return;ring(b.dataset.n)});
+$('#songBells').innerHTML=BELLS.map(([n,c])=>`<span class="bell" data-n="${n}" style="--c:${c}"></span>`).join('');
+function ring(n,dur=1.8,hold=650){tone(NOTES[n],0,dur);document.querySelectorAll(`.bell[data-n="${n}"]`).forEach(b=>{b.classList.add('ring');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('ring'),hold)})}
+S.lastBell=0;
+$('#bells').addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.bell');if(!b||S.song)return;
+  const now=Date.now();if(now-S.lastBell<380)return; /* calm: very fast taps don't pile up notes */
+  if(!touch())return;S.lastBell=now;ring(b.dataset.n,3.2,1300);
+});
+$('#bells').addEventListener('keydown',e=>{const b=e.target.closest('.bell');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(touch())ring(b.dataset.n,3.2,1300)}});
 let timers=[];
 function stopSong(){timers.forEach(clearTimeout);timers=[];S.song=null;document.querySelectorAll('.pill[data-song]').forEach(p=>p.setAttribute('aria-pressed','false'))}
 function playSong(name){
@@ -336,19 +361,21 @@ board.addEventListener('pointerdown',e=>{
 $('#nextShape').addEventListener('click',()=>{if(!touch())return;S.shape=(S.shape+1)%SHAPES.length;drawShape()});
 
 /* peekaboo */
-const PEEK=ITEMS.slice(0,5);S.p=0;S.hidden=true;
+const PEEK=ITEMS.filter(i=>i[3]);S.p=0;S.hidden=true;
 const showAnimal=()=>{$('#animal').textContent=PEEK[S.p][0]};
-$('#peek').addEventListener('click',()=>{
+function peekTap(){
   if(!touch()||S.busy)return;S.busy=true;const c=$('#cloud');
   if(S.hidden){
     c.classList.add('away');S.hidden=false;tone(NOTES.E,.5,1.6);tone(NOTES.A,.9,2);
     setTimeout(()=>{const w=PEEK[S.p][S.lang==='pt'?1:2];$('#peekWord').textContent=w;speak(T[S.lang].found+' '+w)},1000);
-    setTimeout(()=>S.busy=false,1600);
+    setTimeout(()=>S.busy=false,1200);
   }else{
     $('#peekWord').textContent='';c.classList.remove('away');S.hidden=true;tone(NOTES.D,.2,1.6,.1);
-    setTimeout(()=>{S.p=(S.p+1)%PEEK.length;showAnimal();S.busy=false},1600);
+    setTimeout(()=>{S.p=(S.p+1)%PEEK.length;showAnimal();S.busy=false},1250);
   }
-});
+}
+$('#m-peek').addEventListener('pointerdown',e=>{if(e.isPrimary)peekTap()});
+$('#peek').addEventListener('click',e=>{if(e.detail===0)peekTap()}); /* keyboard */
 
 /* day and night */
 S.night=false;
@@ -436,6 +463,12 @@ $('#addPhotos').addEventListener('change',async e=>{
 holdable($('#editBtn'),()=>{$('#edStatus').textContent=P.db?'':T[S.lang].noStore;renderEditor();$('#editor').classList.add('on')});
 $('#doneEd').addEventListener('click',()=>{$('#editor').classList.remove('on');$('#edStatus').textContent='';renderPhoto()});
 loadCards().then(renderPhoto);
+
+/* keep the screen still: no pinch zoom, double-tap zoom or long-press menus */
+['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input'))e.preventDefault()});
 
 /* controls */
 document.querySelectorAll('.tab[data-mode]').forEach(b=>holdable(b,()=>setMode(b.dataset.mode)));
